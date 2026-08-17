@@ -1,0 +1,457 @@
+/* =========================================================
+   MERIDIAN MARKETING PARTNERS — landing page styles
+   1. Tokens / base
+   2. Placeholders
+   3. Header & hero
+   4. Sections & headings
+   5. Services / Reasons / Results / Voices
+   6. Contact & footer
+   7. Responsive
+   ========================================================= */
+
+/* 1. Tokens / base ---------------------------------------- */
+:root{
+  --green:#2f8f3a;
+  --green-dark:#25752f;
+  --green-light:#8fd39a;
+  --ink:#1d1d1b;
+  --ink-deep:#14190f;
+  --text:#6b6b63;
+  --muted:#9a9a90;
+  --line:#e7e7e2;
+  --bg:#ffffff;
+  --bg-alt:#f4f4f1;
+  --bg-foot:#eaeae4;
+  --mincho:'Zen Old Mincho', serif;
+  --gothic:'Zen Kaku Gothic New', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --wrap:1180px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--gothic);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:var(--green);text-decoration:none}
+a:hover{color:var(--green-dark)}
+h1,h2,h3,p,figure,blockquote{margin:0}
+img{max-width:100%;display:block}
+input,textarea,select,button{font:inherit;color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.rule{width:36px;height:2px;background:var(--green)}
+.rule--center{margin:20px auto 0}
+
+/* scroll reveal (JS adds .is-in) */
+[data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1)}
+[data-reveal].is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  [data-reveal]{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* 2. Placeholders (差し替え用) ----------------------------- */
+.ph{
+  background:repeating-linear-gradient(45deg,#e9e9e4 0 8px,#f3f3f0 8px 16px);
+  display:flex;align-items:center;justify-content:center;
+}
+.ph::after{
+  content:attr(data-ph);
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.08em;color:#8f8f85;
+}
+/* 写真を差し込んだ枠。高さは各クラス側の指定を使い、cover で中央トリミングする */
+img.card__img,img.case__img,img.info__map{width:100%;object-fit:cover}
+
+/* 3. Header & hero ---------------------------------------- */
+.hero{position:relative;background:#dcdcd6}
+.hero__media{position:absolute;inset:0;overflow:hidden}
+.hero__image{
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(45deg,#dedeD8 0 12px,#e9e9e3 12px 24px);
+  animation:slowZoom 16s ease-out both;
+}
+/* 人物が上部のスクリム下に隠れないよう、やや上寄りでトリミング */
+img.hero__image{width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+@keyframes slowZoom{from{transform:scale(1.06)}to{transform:none}}
+/* 見出しが乗るのは上から約 23〜50% の帯。そこまで白を強めに残して可読性を確保し、
+   55% 以降で一気に抜いて写真を見せる（数値を変えると文字と写真のバランスが変わる） */
+.hero__scrim{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,
+    rgba(255,255,255,.95) 0%,
+    rgba(255,255,255,.93) 24%,
+    rgba(255,255,255,.86) 42%,
+    rgba(255,255,255,.62) 56%,
+    rgba(255,255,255,.20) 70%,
+    rgba(0,0,0,0) 80%,
+    rgba(20,26,18,.34) 100%);
+}
+
+.header{position:relative;z-index:20}
+.header__bar{height:4px;background:var(--green)}
+.header__inner{max-width:1240px;margin:0 auto;padding:14px 28px 0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.header__row{width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 20px}
+.header__spacer,.header__cta{flex:1 1 200px;min-width:0}
+.header__cta{display:flex;justify-content:flex-end}
+
+.logo{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink)}
+.logo__ja{font-family:var(--mincho);font-size:26px;font-weight:700;letter-spacing:.3em;padding-left:.3em;color:var(--green)}
+.logo__en{font-size:11px;letter-spacing:.22em;padding-left:.22em;color:#5c5c55;border-top:1px solid #b9c9ba;padding-top:5px}
+
+.tel{
+  background:var(--green);color:#fff;border-radius:4px;padding:9px 20px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  box-shadow:0 6px 18px rgba(47,143,58,.24);transition:transform .25s ease,background .25s ease;
+}
+.tel:hover{background:var(--green-dark);color:#fff;transform:translateY(-2px)}
+.tel__label{font-size:11px;letter-spacing:.1em}
+.tel__number{font-size:20px;font-weight:700;letter-spacing:.04em}
+
+.nav{display:flex;flex-wrap:wrap;justify-content:center}
+.nav a{
+  font-size:13.5px;letter-spacing:.1em;color:#2b2b27;padding:16px 30px;
+  border-left:1px solid rgba(0,0,0,.12);transition:color .2s ease;
+}
+.nav a:last-child{border-right:1px solid rgba(0,0,0,.12)}
+.nav a:hover{color:var(--green)}
+
+.hero__copy{position:relative;z-index:10;text-align:center;padding:44px 24px 0}
+.hero__kicker{font-size:11px;letter-spacing:.44em;padding-left:.44em;color:var(--green);margin-bottom:22px}
+.hero__title{
+  font-family:var(--mincho);font-weight:500;font-size:clamp(30px,5.4vw,68px);
+  letter-spacing:.2em;line-height:1.45;padding-left:.2em;color:#14170f;
+  /* 写真の上でも輪郭が沈まないよう、近距離＋遠距離の二重の白ハロー */
+  text-shadow:0 1px 3px rgba(255,255,255,.95),0 2px 28px rgba(255,255,255,.9);
+}
+.hero__title span{color:var(--green)}
+
+.hero__space{position:relative;z-index:10;height:clamp(300px,38vw,520px);display:flex;align-items:flex-end;justify-content:center;padding-bottom:110px}
+.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.scroll-cue span{font-size:10px;letter-spacing:.34em;padding-left:.34em}
+.scroll-cue i{width:1px;height:46px;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0))}
+
+/* minmax() の下限は素の px だとコンテナより狭くならず、極小画面で横にはみ出す。
+   min(Npx,100%) にして下限を container 幅で頭打ちにする（以下のグリッド共通）。 */
+.cards{
+  position:relative;z-index:10;max-width:var(--wrap);margin:0 auto;padding:0 24px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:28px;
+}
+.card{
+  background:#fff;border-radius:3px;overflow:hidden;color:var(--ink);
+  box-shadow:0 10px 30px rgba(0,0,0,.12);transition:transform .3s ease,box-shadow .3s ease;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(0,0,0,.16);color:var(--ink)}
+.card__img{height:180px}
+.card__label{padding:22px 20px;text-align:center;font-size:15px;letter-spacing:.1em}
+.card__label--link{text-decoration:underline;text-underline-offset:5px}
+.hero__foot{position:relative;z-index:5;height:80px;background:var(--bg-alt);margin-top:-80px}
+
+/* lead block */
+.lead{background:var(--bg-alt);padding:64px 24px 96px;text-align:center}
+.lead p{max-width:720px;margin:0 auto;font-size:15px;line-height:2.2;color:#5c5c55}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.btn{border-radius:4px;font-size:14px;letter-spacing:.1em;padding:16px 34px;display:inline-block;transition:transform .25s ease,box-shadow .25s ease,background .25s ease,border-color .25s ease,color .25s ease}
+.btn--primary{background:var(--green);color:#fff;box-shadow:0 10px 26px rgba(47,143,58,.24);border:none;cursor:pointer}
+.btn--primary:hover{background:var(--green-dark);color:#fff;transform:translateY(-3px);box-shadow:0 16px 32px rgba(47,143,58,.3)}
+.btn--ghost{background:#fff;border:1px solid #c9c9c0;color:#3a3a35;padding:16px 32px}
+.btn--ghost:hover{border-color:var(--green);color:var(--green)}
+.btn--block{display:block;width:100%;text-align:center;letter-spacing:.12em;padding:16px 20px}
+
+/* 4. Sections & headings ---------------------------------- */
+.section{padding:100px 24px;background:var(--bg)}
+.section--alt{background:var(--bg-alt)}
+.head{text-align:center;margin-bottom:56px}
+.head__wm{
+  display:block;font-family:var(--mincho);font-size:clamp(56px,9vw,104px);line-height:.95;
+  letter-spacing:.1em;padding-left:.1em;color:rgba(20,26,18,.055);user-select:none;
+}
+.head__ja{margin-top:-34px;position:relative;font-family:var(--mincho);font-weight:500;font-size:clamp(24px,3.2vw,34px);letter-spacing:.22em;padding-left:.22em}
+.head__ja--long{font-size:clamp(23px,3.2vw,36px);letter-spacing:.18em;line-height:1.7;padding-left:.18em}
+.head__lead{margin-top:20px;font-size:14px;line-height:2;color:var(--text)}
+
+.grid{display:grid;gap:26px}
+.grid--3{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.grid--2{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+
+/* 5. Services / Reasons / Results / Voices ---------------- */
+.svc{
+  border:1px solid var(--line);border-radius:3px;padding:34px 30px;background:#fff;
+  transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+}
+.svc:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,0,0,.08);border-color:#cfe2d1}
+.svc h3{margin:20px 0 12px;font-size:17px;letter-spacing:.08em}
+.svc p{font-size:13.5px;line-height:2.05;color:var(--text)}
+
+.stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:1px;
+  background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden;margin-bottom:44px;
+  box-shadow:0 18px 44px rgba(20,26,18,.22);
+}
+.stat{background:var(--ink-deep);padding:48px 20px;text-align:center}
+.stat__num{font-family:var(--mincho);font-size:clamp(40px,5vw,58px);color:#fff;line-height:1}
+.stat__num span{font-size:22px;color:var(--green-light)}
+.stat__label{margin-top:16px;font-size:12px;letter-spacing:.12em;color:#9aa093}
+
+.feat{background:#fff;border-radius:3px;padding:30px;display:flex;gap:18px;align-items:flex-start;transition:box-shadow .3s ease}
+.feat:hover{box-shadow:0 14px 32px rgba(0,0,0,.07)}
+.feat h3{margin-bottom:8px;font-size:16px;letter-spacing:.08em}
+.feat p{font-size:13.5px;line-height:2.05;color:var(--text)}
+.dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:var(--green);margin-top:9px}
+
+.case{border:1px solid var(--line);border-radius:3px;overflow:hidden;background:#fff;transition:transform .3s ease,box-shadow .3s ease}
+.case:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,0,0,.08)}
+.case__img{height:150px}
+.case__body{padding:28px 26px 30px}
+.case__sector{font-size:11px;letter-spacing:.16em;color:var(--green);margin-bottom:8px}
+.case h3{margin-bottom:18px;font-size:16.5px;letter-spacing:.06em;line-height:1.8}
+.case__kpi{display:flex;align-items:baseline;gap:10px;margin-bottom:22px}
+.case__num{font-family:var(--mincho);font-size:clamp(40px,5vw,54px);color:var(--green);line-height:1}
+.case__unit{font-size:12px;color:#7a7a72}
+.case__text{margin-top:20px;font-size:13.5px;line-height:2.05;color:var(--text)}
+
+.ba{display:flex;flex-direction:column;gap:12px;padding-top:4px;border-top:1px solid #eeeeea}
+.ba__row{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.08em;color:var(--muted);margin:14px 0 6px}
+.ba__row--after{color:var(--green);margin-top:0}
+.bar{height:6px;background:#eeeeea;border-radius:3px}
+.bar i{display:block;height:6px;background:#c9c9c0;border-radius:3px}
+.bar i.bar--fill{background:var(--green)}
+
+.logos{margin-top:56px;border:1px solid var(--line);border-radius:3px;padding:34px 26px;background:#fbfbf9}
+.logos__title{text-align:center;font-size:11px;letter-spacing:.2em;color:var(--muted);margin-bottom:22px}
+.logos__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:18px}
+.logo-ph{height:48px;background:repeating-linear-gradient(45deg,#ecece7 0 7px,#f5f5f2 7px 14px)}
+
+.voice{background:#fff;border-radius:3px;padding:36px 32px}
+.voice blockquote{font-family:var(--mincho);font-size:16.5px;line-height:2.1;color:#2b2b27}
+.voice figcaption{margin-top:22px;display:flex;align-items:center;gap:14px;font-size:13px;line-height:1.8;color:var(--text)}
+.voice small{color:var(--muted);font-size:13px}
+.avatar{width:44px;height:44px;border-radius:50%;flex:0 0 auto;background:repeating-linear-gradient(45deg,#e9e9e4 0 6px,#f3f3f0 6px 12px)}
+
+/* 6. Contact & footer ------------------------------------- */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:36px;align-items:start}
+.form{background:#fbfbf9;border:1px solid var(--line);border-radius:3px;padding:34px 30px;display:flex;flex-direction:column;gap:18px}
+.form label{display:flex;flex-direction:column;gap:8px;font-size:12px;letter-spacing:.1em;color:var(--text)}
+.form input,.form select,.form textarea{
+  border:1px solid #dcdcd5;border-radius:3px;padding:13px 14px;font-size:14px;background:#fff;transition:border-color .2s ease;
+}
+.form textarea{resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--green);outline:none}
+.form__status{font-size:12px;color:var(--green);min-height:16px}
+
+.info{display:flex;flex-direction:column;gap:26px}
+.info__map{height:200px;border-radius:3px}
+.hours{border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.hours__head{background:var(--green);color:#fff;padding:13px 18px;font-size:13px;letter-spacing:.14em}
+.hours__row{display:flex;justify-content:space-between;padding:14px 18px;font-size:13.5px;color:#4a4a44;border-bottom:1px solid #eeeeea}
+.hours__row:last-child{border-bottom:none}
+.hours__row--off{color:var(--muted)}
+.addr{font-style:normal;font-size:13.5px;line-height:2.1;color:#5c5c55}
+
+.footer{background:var(--bg-foot);padding:0 24px 40px}
+.footer__nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 40px;padding:34px 0 30px;border-bottom:1px solid #dcdcd4}
+.footer__nav a{font-size:13px;color:#4a4a44}
+.footer__nav a:hover{color:var(--green)}
+.footer__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:34px;padding:36px 0}
+.logo--footer{align-items:flex-start;margin-bottom:18px}
+.logo--footer .logo__ja{font-size:22px}
+.logo--footer .logo__en{border-top:none;padding-top:0;font-size:10px;color:#8a8a80}
+.footer__addr{font-size:13.5px;line-height:2;color:#5c5c55}
+.sns{display:flex;gap:10px;margin-top:20px}
+.sns a{
+  width:38px;height:38px;border:1px solid #cfcfc6;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:11px;color:#5c5c55;transition:background .25s ease,color .25s ease,border-color .25s ease;
+}
+.sns a:hover{background:var(--green);border-color:var(--green);color:#fff}
+.footer__cta{display:flex;flex-direction:column;gap:14px}
+.footer__tel{background:var(--green);color:#fff;border-radius:4px;padding:15px 22px;display:flex;justify-content:center;align-items:center;gap:16px;font-size:14px;letter-spacing:.08em;transition:background .25s ease}
+.footer__tel strong{font-size:18px}
+.footer__tel:hover{background:var(--green-dark);color:#fff}
+.footer__sub{background:#6f6f66;color:#fff;border-radius:4px;padding:13px 22px;text-align:center;font-size:13px;letter-spacing:.12em;transition:background .25s ease}
+.footer__sub:hover{background:#57574f;color:#fff}
+.copy{text-align:center;font-size:11px;letter-spacing:.06em;color:#8a8a80}
+
+.totop{
+  position:fixed;right:20px;bottom:20px;z-index:70;width:44px;height:44px;border:none;border-radius:3px;
+  background:#6f6f66;color:#fff;cursor:pointer;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.18);
+  opacity:0;pointer-events:none;transition:background .25s ease,transform .25s ease,opacity .25s ease;
+}
+.totop.is-visible{opacity:1;pointer-events:auto}
+.totop:hover{background:var(--green);transform:translateY(-3px)}
+
+/* 7. Responsive ------------------------------------------- */
+/* 方針：カラム数はできるだけ維持し、余白・行間・画像高さを詰めて
+   縦の伸びを抑える。配色・書体・罫線などの意匠は変更しない。 */
+
+/* --- ヒーロー下カード ------------------------------------ */
+/* 3 列に必要な幅は 280*3+28*2+padding48 = 944px。それ未満は 2 列になり
+   3 枚目だけ半端に残るため、全幅に伸ばして収まりを整える */
+@media (max-width:943px){
+  .card:last-child{grid-column:1/-1}
+}
+
+/* --- 実績 4 項目 ----------------------------------------- */
+/* 4 列に必要な幅に届かない ~850px 以下では 3+1 の半端組みになるため 2×2 に固定 */
+@media (max-width:850px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+
+/* --- タブレット ------------------------------------------ */
+@media (max-width:900px){
+  .section{padding:80px 20px}
+  .head{margin-bottom:44px}
+  .head__ja{margin-top:-26px}
+  .grid{gap:20px}
+  .stat{padding:36px 16px}
+  .stats{margin-bottom:34px}
+  .logos{margin-top:42px}
+  /* 6 枚のロゴが 5+1 / 4+2 に割れるため 3 列（2 段）に固定 */
+  .logos__grid{grid-template-columns:repeat(3,1fr)}
+  .card__img{height:150px}
+  .lead{padding:56px 20px 80px}
+}
+
+/* --- スマートフォン -------------------------------------- */
+@media (max-width:640px){
+  /* セクション外周：.section と .wrap の余白が二重にかかるのを解消 */
+  .section{padding:52px 20px}
+  .wrap{padding:0}
+  .grid{gap:14px}
+
+  /* ヘッダー */
+  .header__inner{padding:12px 16px 0;gap:4px}
+  .header__spacer{display:none}
+  .header__cta{flex:1 1 100%;justify-content:center}
+  .logo__ja{font-size:22px;letter-spacing:.24em;padding-left:.24em}
+  .logo__en{font-size:9.5px;letter-spacing:.14em;padding-left:.14em}
+  .tel{padding:7px 18px}
+  .tel__label{font-size:10px}
+  .tel__number{font-size:18px}
+
+  /* ナビ：折り返し時に罫線が途切れないよう 3 列グリッドに固定し、
+     最後の 1 件を 2 列ぶんに伸ばして 3+2 の整った 2 段にする */
+  .nav{
+    width:100%;display:grid;grid-template-columns:repeat(3,1fr);
+    border-top:1px solid rgba(0,0,0,.12);
+  }
+  .nav a{
+    padding:11px 4px;font-size:11.5px;letter-spacing:.02em;text-align:center;
+    border-left:1px solid rgba(0,0,0,.12);border-bottom:1px solid rgba(0,0,0,.12);
+  }
+  .nav a:nth-child(3n+1){border-left:none}
+  .nav a:last-child{grid-column:2/4;border-right:none}
+
+  /* ヒーロー：既定値だと見出しが画面幅を超えて切れるため字送りを詰める */
+  .hero__copy{padding:24px 20px 0}
+  .hero__kicker{font-size:10px;letter-spacing:.26em;padding-left:.26em;margin-bottom:16px}
+  .hero__title{font-size:clamp(23px,6.6vw,34px);letter-spacing:.1em;padding-left:.1em;line-height:1.5}
+  .rule--center{margin:16px auto 0}
+  .hero__space{height:190px;padding-bottom:56px}
+
+  /* ヒーロー下カード：2 列＋3 枚目を全幅に */
+  .cards{padding:0 20px;gap:14px;grid-template-columns:repeat(2,1fr)}
+  .card:last-child{grid-column:1/-1}
+  .card__img{height:112px}
+  .card__label{padding:14px 10px;font-size:13px;letter-spacing:.06em}
+  .hero__foot{height:60px;margin-top:-60px}
+
+  /* リード */
+  .lead{padding:44px 20px 56px}
+  .lead p{font-size:14.5px;line-height:2}
+  .btns{gap:10px;margin-top:24px}
+  .btn{padding:14px 24px}
+
+  /* 見出し */
+  .head{margin-bottom:32px}
+  .head__wm{font-size:44px}
+  .head__ja{margin-top:-20px;letter-spacing:.18em;padding-left:.18em}
+  /* 長い見出しは既定値だと末尾 1 文字だけ次行に落ちるため、
+     字送りを詰めて 1 行に収める（収まらない環境では balance で 2 行を均等割り） */
+  .head__ja--long{font-size:18px;letter-spacing:.06em;padding-left:.06em;line-height:1.8;text-wrap:balance}
+  .head__lead{margin-top:16px;font-size:13.5px;line-height:1.9}
+
+  /* サービス／選ばれる理由：6 件が縦一列に伸びて冗長になるため 2 列タイルにする。
+     導入事例の .grid--3 は数値・グラフを含むので 1 列のまま。 */
+  #services .grid--3,
+  #why .grid--3{grid-template-columns:repeat(2,1fr);gap:10px}
+  .svc{padding:15px 12px}
+  .svc svg{width:24px;height:24px}
+  /* タイル幅が狭く見出しが末尾 1 文字だけ折れるため、balance で均等割りにする */
+  .svc h3{margin:10px 0 7px;font-size:13px;letter-spacing:0;line-height:1.55;text-wrap:balance}
+  .svc p{font-size:12px;line-height:1.8}
+
+  /* 実績：2×2 は上の 850px ブロックで確定済み。ここでは余白のみ圧縮 */
+  .stats{margin-bottom:24px}
+  .stat{padding:26px 10px}
+  .stat__num{font-size:38px}
+  .stat__num span{font-size:18px}
+  .stat__label{margin-top:10px;font-size:11px;letter-spacing:.04em}
+
+  /* 選ばれる理由：横並びの flex をやめ、緑ドットを見出しの上に置いて
+     サービス側のタイルと同じ組みに揃える */
+  .feat{display:block;padding:15px 12px}
+  .dot{display:block;margin:0 0 10px}
+  .feat h3{margin-bottom:7px;font-size:13px;letter-spacing:0;line-height:1.55;text-wrap:balance}
+  .feat p{font-size:12px;line-height:1.8}
+
+  /* 導入事例 */
+  .case__img{height:118px}
+  .case__body{padding:22px 20px 24px}
+  .case h3{margin-bottom:14px;font-size:15.5px;line-height:1.75}
+  .case__kpi{margin-bottom:16px}
+  .case__num{font-size:36px}
+  .case__text{margin-top:16px;line-height:1.9}
+  .ba{gap:10px}
+  .ba__row{margin:10px 0 5px}
+
+  /* ロゴ：1 列に落ちて縦に伸びるため 3 列を維持 */
+  .logos{margin-top:32px;padding:24px 18px}
+  .logos__grid{grid-template-columns:repeat(3,1fr);gap:12px}
+
+  /* お客様の声 */
+  .voice{padding:26px 20px}
+  .voice blockquote{font-size:15.5px;line-height:1.95}
+  .voice figcaption{margin-top:16px}
+
+  /* お問い合わせ */
+  .contact{gap:24px}
+  .form{padding:24px 20px;gap:14px}
+  /* iOS Safari はフォント 16px 未満の入力欄でフォーカス時に自動ズームする */
+  .form input,.form select,.form textarea{font-size:16px}
+  .info{gap:18px}
+  .info__map{height:170px}
+
+  /* フッター */
+  .footer__nav{gap:8px 24px;padding:24px 0 20px}
+  .footer__grid{gap:24px;padding:28px 0}
+  .sns{margin-top:16px}
+}
+
+/* --- 小型スマートフォン ---------------------------------- */
+@media (max-width:480px){
+  .section{padding:44px 16px}
+  .head{margin-bottom:26px}
+  .head__wm{font-size:38px}
+  .head__ja{margin-top:-16px;letter-spacing:.14em;padding-left:.14em}
+  .head__ja--long{font-size:16px}
+  .nav a{padding:10px 2px;font-size:10.5px}
+  .hero__copy{padding:20px 16px 0}
+  .hero__space{height:150px;padding-bottom:44px}
+  .cards{padding:0 16px;gap:12px}
+  .card__img{height:96px}
+  .card__label{padding:12px 8px;font-size:12px}
+  .lead{padding:36px 16px 48px}
+  /* 2 列タイルは横幅が効くので、極小画面ではさらに詰める */
+  #services .grid--3,
+  #why .grid--3{gap:8px}
+  .svc,.feat{padding:12px 10px}
+  .svc h3,.feat h3{font-size:12.5px}
+  .svc p,.feat p{font-size:11.5px;line-height:1.75}
+  .stat{padding:20px 8px}
+  .stat__num{font-size:34px}
+  .stat__num span{font-size:17px}
+  .stat__label{font-size:10px;letter-spacing:.02em}
+  .logos{padding:20px 14px}
+  .logos__grid{gap:10px}
+  .footer{padding:0 16px 32px}
+  .footer__nav{gap:6px 16px}
+  .totop{right:12px;bottom:12px;width:40px;height:40px}
+}
